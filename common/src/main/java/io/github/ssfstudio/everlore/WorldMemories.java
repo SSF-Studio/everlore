@@ -67,7 +67,7 @@ public final class WorldMemories extends SavedData implements Memories {
                     () -> world.unreadable.add(entry));
         }
         if (!world.unreadable.isEmpty()) {
-            LOGGER.warn("Kept {} memories that this version of Everlore cannot read", world.unreadable.size());
+            LOGGER.warn("Kept {} memories that this version of Everlore Lib cannot read", world.unreadable.size());
         }
         return world;
     }
@@ -156,7 +156,7 @@ public final class WorldMemories extends SavedData implements Memories {
 
     private void requireServerThread() {
         if (!server.isSameThread()) {
-            throw new IllegalStateException("Everlore memories can only be used from the server thread");
+            throw new IllegalStateException("Everlore Lib can only be used from the server thread");
         }
     }
 }

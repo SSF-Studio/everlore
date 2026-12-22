@@ -1,8 +1,8 @@
-# Everlore
+# Everlore Lib
 
 Your world remembers.
 
-Everlore is a library for Minecraft mods. It saves what happens in a world (who died, where and why, who joined and who left) and lets other mods ask about it. On its own it does not change the game: install it because another mod needs it.
+Everlore Lib is a library for Minecraft mods. It saves what happens in a world (who died, where and why, who joined and who left) and lets other mods ask about it. On its own it does not change the game: install it because another mod needs it.
 
 - Minecraft 1.21.1
 - Fabric (with Fabric API 0.116.1 or newer), NeoForge and Forge
@@ -30,7 +30,7 @@ Each of these types keeps its newest 1000 memories.
 
 ### Adding it to your project
 
-Everlore is not in a public Maven repository yet. Build it once and put it in the local one of your computer:
+Everlore Lib is not in a public Maven repository yet. Build it once and put it in the local one of your computer:
 
 ```
 ./gradlew publishToMavenLocal
@@ -99,7 +99,7 @@ Everlore.onRemember((server, memory) -> {
 });
 ```
 
-If a listener fails, the error goes to the log and the other listeners still run. Use Everlore from the server thread.
+If a listener fails, the error goes to the log and the other listeners still run. Use Everlore Lib from the server thread.
 
 ## Building
 

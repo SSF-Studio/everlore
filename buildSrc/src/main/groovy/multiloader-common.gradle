@@ -46,7 +46,7 @@ repositories {
 ['jar', 'sourcesJar'].each { archive ->
     tasks.named(archive, Jar) {
         from(rootProject.file('LICENSE')) {
-            rename { "${it}_${mod_name}" }
+            rename { "${it}_${mod_id}" }
         }
     }
 }
