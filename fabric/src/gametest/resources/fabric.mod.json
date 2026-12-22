@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "id": "everlore-gametest",
+    "version": "1.0.0",
+    "name": "Everlore GameTests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": ["io.github.ssfstudio.everlore.EverloreGameTests"]
+    },
+    "depends": {
+        "everlore": "*"
+    }
+}
