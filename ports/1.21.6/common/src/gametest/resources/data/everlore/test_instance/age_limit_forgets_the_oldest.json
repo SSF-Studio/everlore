@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:age_limit_forgets_the_oldest",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

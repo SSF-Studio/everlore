@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "id": "everlore-gametest",
+    "version": "1.0.0",
+    "name": "Everlore Lib GameTests",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["io.github.ssfstudio.everlore.GameTestRegistration"]
+    },
+    "depends": {
+        "everlore": "*"
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:near_does_not_mix_dimensions",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

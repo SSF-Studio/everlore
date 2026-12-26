@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:failing_listener_does_not_stop_the_rest",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

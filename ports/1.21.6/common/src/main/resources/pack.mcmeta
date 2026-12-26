@@ -1,0 +1,9 @@
+{
+    "pack": {
+        "description": "${mod_name}",
+        "pack_format": 80,
+        "supported_formats": [80, 88],
+        "min_format": 80,
+        "max_format": 88
+    }
+}

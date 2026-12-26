@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": ["${mod_author}"],
+    "contact": {
+        "homepage": "${homepage}",
+        "sources": "${homepage}",
+        "issues": "${homepage}/issues"
+    },
+    "license": "${license}",
+    "environment": "*",
+    "mixins": ["everlore.mixins.json"],
+    "entrypoints": {
+        "main": ["io.github.ssfstudio.everlore.EverloreMod"]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric": ">=${fabric_minimum_version}",
+        "minecraft": "${fabric_minecraft_range}",
+        "java": ">=${java_version}"
+    }
+}

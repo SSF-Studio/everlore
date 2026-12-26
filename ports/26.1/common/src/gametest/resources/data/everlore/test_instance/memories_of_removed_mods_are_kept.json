@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:memories_of_removed_mods_are_kept",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

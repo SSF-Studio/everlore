@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:memories_of_older_minecraft_are_kept",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

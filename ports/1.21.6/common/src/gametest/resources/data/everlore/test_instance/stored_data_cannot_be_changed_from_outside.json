@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:stored_data_cannot_be_changed_from_outside",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

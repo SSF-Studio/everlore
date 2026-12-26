@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:amount_limit_keeps_the_newest",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

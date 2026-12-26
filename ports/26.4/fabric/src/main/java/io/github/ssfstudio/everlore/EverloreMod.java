@@ -1,0 +1,24 @@
+package io.github.ssfstudio.everlore;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.server.level.ServerPlayer;
+
+public final class EverloreMod implements ModInitializer {
+
+    @Override
+    public void onInitialize() {
+        ServerPlayerEvents.JOIN.register(PlayerMemories::joined);
+        ServerPlayerEvents.LEAVE.register(player -> PlayerMemories.left(player, player.connection.connection));
+        ServerLifecycleEvents.SERVER_STOPPING.register(PlayerMemories::serverStopping);
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (entity instanceof ServerPlayer player) {
+                PlayerMemories.died(player, source);
+            }
+        });
+        CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> EverloreCommand.register(dispatcher));
+    }
+}

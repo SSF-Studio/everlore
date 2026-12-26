@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:player_death_is_remembered",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

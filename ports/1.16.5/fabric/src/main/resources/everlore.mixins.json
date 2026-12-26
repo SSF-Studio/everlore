@@ -1,0 +1,9 @@
+{
+    "required": true,
+    "package": "io.github.ssfstudio.everlore.mixin",
+    "compatibilityLevel": "JAVA_8",
+    "mixins": ["ClientInformationAccessor", "ServerGamePacketListenerImplMixin", "ServerPlayerMixin"],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

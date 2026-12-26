@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:join_and_leave_are_remembered",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

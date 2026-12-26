@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "everlore:repeated_type_is_rejected",
+  "environment": "minecraft:default",
+  "structure": "everlore:empty",
+  "max_ticks": 100
+}

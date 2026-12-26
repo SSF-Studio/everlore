@@ -1,0 +1,64 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle'
+}
+
+def modWithGametests = tasks.register('modWithGametests', Sync) {
+    from { sourceSets.main.output }
+    from { sourceSets.gametest.output }
+    into layout.buildDirectory.dir('modWithGametests')
+}
+
+sourceSets {
+    gametest {
+        java.srcDir project(':common').file('src/gametest/java')
+        resources.srcDir project(':common').file('src/gametest/resources')
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath = files(modWithGametests) + configurations.runtimeClasspath
+    }
+}
+
+configurations.gametestImplementation.extendsFrom(configurations.implementation)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        register('client') {
+            workingDir = layout.projectDirectory.dir('runs/client')
+        }
+
+        register('server') {
+            workingDir = layout.projectDirectory.dir('runs/server')
+            args '--nogui'
+        }
+
+        register('gameTestServer') {
+            workingDir = layout.projectDirectory.dir('runs/gametest')
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        }
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://libraries.minecraft.net' }
+        }
+        filter { includeModule 'org.lwjgl', 'lwjgl-freetype' }
+    }
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+}
+
+sourceSets.each {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}

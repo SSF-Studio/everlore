@@ -1,0 +1,48 @@
+plugins {
+    id 'multiloader-loader'
+    id 'dev.architectury.loom'
+}
+
+loom.silentMojangMappingsLicense()
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    forge "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+sourceSets {
+    gametest {
+        java.srcDir project(':common').file('src/gametest/java')
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    runs {
+        client {
+            client()
+            setConfigName('Forge Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            setConfigName('Forge Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+        gameTest {
+            server()
+            source sourceSets.gametest
+            runDir('runs/gametest')
+            mods {
+                "${mod_id}" {
+                    sourceSet sourceSets.main
+                    sourceSet sourceSets.gametest
+                }
+            }
+        }
+    }
+}
