@@ -60,7 +60,7 @@ Then add `mavenLocal()` to your repositories and this line to your dependencies:
 | NeoForge | `implementation 'io.github.ssfstudio:everlore-neoforge-1.21.1:0.1.0'` |
 | Forge | `implementation 'io.github.ssfstudio:everlore-forge-1.21.1:0.1.0'` |
 
-For another Minecraft version, replace `1.21.1` with the name of its jar: `26.4-26.4.1`, `26.1-26.3`, `1.21.11`, `1.21.6-1.21.10`, `1.21.5`, `1.21.2-1.21.4`, `1.20.1`, `1.18.2` or `1.16.5`. From 26.1 on, Fabric uses `implementation` instead of `modImplementation`. On 1.20.1 and older, wrap the Forge dependency in `fg.deobf(...)`.
+For another Minecraft version, replace `1.21.1` with the name of its jar: `26.4-26.4.1`, `26.1-26.3`, `1.21.11`, `1.21.6-1.21.10`, `1.21.5`, `1.21.2-1.21.4`, `1.20.1`, `1.18.2` or `1.16.5`. From 26.1 on, Fabric uses `implementation` instead of `modImplementation`. From 1.21.5 on, the version is `0.1.1` instead of `0.1.0`. On 1.20.1 and older, wrap the Forge dependency in `fg.deobf(...)`.
 
 Declare `everlore` as a required mod in your `fabric.mod.json`, `neoforge.mods.toml` or `mods.toml`.
 

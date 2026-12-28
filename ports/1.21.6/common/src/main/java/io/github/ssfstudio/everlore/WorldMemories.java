@@ -2,6 +2,8 @@ package io.github.ssfstudio.everlore;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import io.github.ssfstudio.everlore.api.Memories;
 import io.github.ssfstudio.everlore.api.Memory;
 import io.github.ssfstudio.everlore.api.MemoryListener;
@@ -53,7 +55,13 @@ public final class WorldMemories extends SavedData implements Memories {
     }
 
     static Codec<WorldMemories> codec(MinecraftServer server) {
-        return CompoundTag.CODEC.xmap(tag -> load(tag, server), WorldMemories::save);
+        return Codec.of(WorldMemories::encode, CompoundTag.CODEC.map(tag -> load(tag, server)));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> DataResult<T> encode(WorldMemories world, DynamicOps<T> format, T prefix) {
+        boolean alreadyInFormat = prefix instanceof Tag && prefix == format.empty();
+        return alreadyInFormat ? DataResult.success((T) world.save()) : CompoundTag.CODEC.encode(world.save(), format, prefix);
     }
 
     static WorldMemories load(CompoundTag tag, MinecraftServer server) {

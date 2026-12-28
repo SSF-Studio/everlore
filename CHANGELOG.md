@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+For Minecraft 1.21.5 to 26.4.1. Older versions do not have this problem and stay on 0.1.0.
+
+- Saving a world with many memories is faster: Minecraft no longer converts every memory again on each autosave
+
 ## 0.1.0
 
 First version, for Minecraft 1.16.5 to 26.4.1 on Fabric, NeoForge and Forge.

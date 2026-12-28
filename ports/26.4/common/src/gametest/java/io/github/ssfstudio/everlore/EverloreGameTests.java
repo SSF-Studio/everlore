@@ -66,6 +66,7 @@ public final class EverloreGameTests {
         return Map.ofEntries(
                 test("memories_survive_save_and_load", EverloreGameTests::memoriesSurviveSaveAndLoad),
                 test("memories_of_older_minecraft_are_kept", EverloreGameTests::memoriesOfOlderMinecraftAreKept),
+                test("saving_does_not_convert_memories_again", EverloreGameTests::savingDoesNotConvertMemoriesAgain),
                 test("memories_of_removed_mods_are_kept", EverloreGameTests::memoriesOfRemovedModsAreKept),
                 test("amount_limit_keeps_the_newest", EverloreGameTests::amountLimitKeepsTheNewest),
                 test("age_limit_forgets_the_oldest", EverloreGameTests::ageLimitForgetsTheOldest),
@@ -114,6 +115,18 @@ public final class EverloreGameTests {
         helper.assertTrue(upgraded.recall(MemoryQuery.all()).equals(List.of(memory)), "the memories of the older file are read");
         WorldMemories fresh = WorldMemories.fromOlderMinecraft(path.resolveSibling("missing.dat"), server(helper));
         helper.assertTrue(fresh.recall(MemoryQuery.all()).isEmpty(), "a new world starts empty");
+        helper.succeed();
+    }
+
+    private static void savingDoesNotConvertMemoriesAgain(GameTestHelper helper) {
+        WorldMemories world = emptyWorld(helper);
+        world.remember(NOTE, OVERWORLD_SPAWN, List.of(alex(UUID.randomUUID())), numbered(1));
+        Codec<WorldMemories> codec = WorldMemories.codec(server(helper));
+        RegistryOps<Tag> format = helper.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        CompoundTag saved = (CompoundTag) codec.encodeStart(format, world).getOrThrow();
+        Tag ready = world.save().getListOrEmpty("memories").get(0);
+        helper.assertTrue(saved.getListOrEmpty("memories").get(0) == ready, "the memory is written as it was already converted");
+        helper.assertTrue(codec.encodeStart(JsonOps.INSTANCE, world).equals(CompoundTag.CODEC.encodeStart(JsonOps.INSTANCE, world.save())), "other formats still convert it");
         helper.succeed();
     }
 

@@ -60,6 +60,7 @@ public final class EverloreGameTests {
     public static Map<Identifier, Consumer<GameTestHelper>> all() {
         return Map.ofEntries(
                 test("memories_survive_save_and_load", EverloreGameTests::memoriesSurviveSaveAndLoad),
+                test("saving_does_not_convert_memories_again", EverloreGameTests::savingDoesNotConvertMemoriesAgain),
                 test("memories_of_removed_mods_are_kept", EverloreGameTests::memoriesOfRemovedModsAreKept),
                 test("amount_limit_keeps_the_newest", EverloreGameTests::amountLimitKeepsTheNewest),
                 test("age_limit_forgets_the_oldest", EverloreGameTests::ageLimitForgetsTheOldest),
@@ -94,6 +95,18 @@ public final class EverloreGameTests {
         WorldMemories loaded = codec.parse(format, throughDisk(file).get("data")).getOrThrow();
         helper.assertTrue(loaded.recall(MemoryQuery.all()).equals(List.of(second, first)), "both memories come back identical");
         helper.assertTrue(loaded.save().equals(saved.save()), "the file does not change by itself");
+        helper.succeed();
+    }
+
+    private static void savingDoesNotConvertMemoriesAgain(GameTestHelper helper) {
+        WorldMemories world = emptyWorld(helper);
+        world.remember(NOTE, OVERWORLD_SPAWN, List.of(alex(UUID.randomUUID())), numbered(1));
+        Codec<WorldMemories> codec = WorldMemories.codec(server(helper));
+        RegistryOps<Tag> format = helper.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        CompoundTag saved = (CompoundTag) codec.encodeStart(format, world).getOrThrow();
+        Tag ready = world.save().getListOrEmpty("memories").get(0);
+        helper.assertTrue(saved.getListOrEmpty("memories").get(0) == ready, "the memory is written as it was already converted");
+        helper.assertTrue(codec.encodeStart(JsonOps.INSTANCE, world).equals(CompoundTag.CODEC.encodeStart(JsonOps.INSTANCE, world.save())), "other formats still convert it");
         helper.succeed();
     }
 
